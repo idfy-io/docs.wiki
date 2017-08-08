@@ -75,6 +75,7 @@ The webhook will be on the following format:
   
 }
 ```
+**Write something on how to validate webhook requests**
 The event data is different for each event, se the [Event](https://events.idfy.io) API for more details about the different events.
 
 ### .NET Event client
