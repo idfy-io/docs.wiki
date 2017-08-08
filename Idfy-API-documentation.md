@@ -14,6 +14,9 @@ The Idfy API only support json format at the time beeing. All request must use t
 ## Idempotent Requests
 The APIs supports idempotency for safely retrying requests without accidentally performing the same operation twice. For example, if a request to create a new document fails due to a network connection error, you can retry the request with the same ExternalRef key to guarantee that only a single charge is created.
 
+## Compatibility
+The Idfy API do change from time to time, but all changes will follow strict rules in order to keep the API's backward compatible. All new fields will be optional never required and if large changes are required a new endpoint will be created or a new API.
+If an API are to be deprecated all customers will be given notice well in advance and not shutdown until all customers have converted to the new API's.
 
 ## Pagination (linked lists)
 When using paging the list will be wrapped in a linked list object with a NextLink (the next page in the data set) and a totals link giving the totalt number of dataset that are in the query. The list contains the data in the result.
