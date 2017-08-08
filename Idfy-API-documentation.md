@@ -76,6 +76,7 @@ The webhook will be on the following format:
 }
 ```
 **Write something on how to validate webhook requests**
+
 The event data is different for each event, se the [Event](https://events.idfy.io) API for more details about the different events.
 
 ### .NET Event client
@@ -89,6 +90,7 @@ See the [Event](https://events.idfy.io) API for more information.
 
 ## Error handling
 The Idfy API's uses standard HTTP codes to indicate the success or failure of an API request. In general, codes in the 2xx range indicate success, codes in the 4xx range indicate an error that failed given the information provided (e.g., a required parameter not included etc.), and codes in the 5xx range indicate an error with Idfy servers or hosting environment (these are rare). 
+
 **Slettan fyll ut litt her**
 
 ### Request IDs
