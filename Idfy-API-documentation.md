@@ -68,3 +68,9 @@ When creating the request a webhook url could be added and events will be sent t
 The event data is different for each event, se the [Event](https://events.idfy.io) API for more details about the different events.
 ### .NET Event client
 This client uses Azure Servicebus and the Open Source message bus Rebus to subscribe to event messages. This comes in the form of a Nuget package that could be included in your solution. For more details go to the Event client [github repository](https://github.com/idfy-io/Idfy.Events.Client).
+
+### Rest Event API
+The REST API allows for fetching of events in bulk (100 at the time), when the events have been processed on your end the messages have to be marked as processed. If the events are not marked as processed within 10 minutes they will be allowed to be fetched again. This API supports multiple workers fetching events at the same time. 
+
+Use case: When integration Idfy services into environments that do not expose a webserver for Webhooks or want a guaranteed delivery of events
+See the [Event](https://events.idfy.io) API for more information. 
