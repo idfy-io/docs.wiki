@@ -57,7 +57,8 @@ Example:
 The following Idfy API's support events: sign, merchantsign, e-seal, form. These events can come in 3 different ways:
 
 ### Webooks 
-When creating the request a webhook url could be added and events will be sent to that url. The webhook will be on the following format:
+When creating the request a webhook url could be added and events will be sent to that url. The webhook expects a response with statuscode 200 or else a retry will be used. Idfy will retry the webhook once every 10 minutes the first 6 hours, and once every 30 minute the next 42 making it 48 hour window total.
+The webhook will be on the following format:
 ```json
 {
   "Event": "PartialSigned",
@@ -71,6 +72,7 @@ When creating the request a webhook url could be added and events will be sent t
 }
 ```
 The event data is different for each event, se the [Event](https://events.idfy.io) API for more details about the different events.
+
 ### .NET Event client
 This client uses Azure Servicebus and the Open Source message bus Rebus to subscribe to event messages. This comes in the form of a Nuget package that could be included in your solution. For more details go to the Event client [github repository](https://github.com/idfy-io/Idfy.Events.Client).
 
