@@ -5,6 +5,7 @@
 * 401 Unauthorized: Not authorized for this API
 * 402 Payment Required: When trying to access an endpoint that are not in your current subscription. Contact sales@idfy.io.
 * 403 Forbidden: Not correct scope/access to this resource
+* 429 Too Many Requests: The API have built in throttling to prevent any singel customer taking the API down.
 * 50x Server errors: Something is wrong on the Idfy servers or the hosting environment.
 
 ## Formats
