@@ -3,11 +3,16 @@
 * 201 Created: New resource is created for example a new document for signing
 * 400 Bad request: The request was unacceptable, often due to missing a required parameter, or parameter not following given restrictions.
 * 401 Unauthorized: Not authorized for this API
+* 402 Payment Required: When trying to access an endpoint that are not in your current subscription. Contact sales@idfy.io.
 * 403 Forbidden: Not correct scope/access to this resource
 * 50x Server errors: Something is wrong on the Idfy servers or the hosting environment.
 
 ## Formats
 The Idfy API only support json format at the time beeing. All request must use the Content-type header set top application/json. The json will use camelCasing. All request must use the UTF-8 encoding.
+
+## Idempotent Requests
+The APIs supports idempotency for safely retrying requests without accidentally performing the same operation twice. For example, if a request to create a new document fails due to a network connection error, you can retry the request with the same ExternalRef key to guarantee that only a single charge is created.
+
 
 ## Pagination (linked lists)
 When using paging the list will be wrapped in a linked list object with a NextLink (the next page in the data set) and a totals link giving the totalt number of dataset that are in the query. The list contains the data in the result.
