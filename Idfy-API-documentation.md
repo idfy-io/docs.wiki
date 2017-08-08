@@ -81,7 +81,8 @@ Use case: When integration Idfy services into environments that do not expose a 
 See the [Event](https://events.idfy.io) API for more information. 
 
 ## Error handling
-All errors should use the status code from the status code list. **Slettan fyll ut litt her**
+The Idfy API's uses standard HTTP codes to indicate the success or failure of an API request. In general, codes in the 2xx range indicate success, codes in the 4xx range indicate an error that failed given the information provided (e.g., a required parameter not included etc.), and codes in the 5xx range indicate an error with Idfy servers or hosting environment (these are rare). 
+**Slettan fyll ut litt her**
 
 ### Request IDs
 Each API request has an associated request identifier. You can find this value in the response headers, under Request-Id. You will also be able to use this to search in the logs in the Idfy dashboard. If you need to contact us about a specific request, providing the request identifier will ensure the fastest possible resolution.
