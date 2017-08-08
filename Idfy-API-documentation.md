@@ -7,9 +7,64 @@
 * 50x Server errors: Something is wrong on the Idfy servers or the hosting environment.
 
 ## Formats
-The Idfy API only support json format at the time beeing. All request must use the Content-type header set top application/json.
+The Idfy API only support json format at the time beeing. All request must use the Content-type header set top application/json. The json will use camelCasing. All request must use the UTF-8 encoding.
 
 ## Pagination (linked lists)
-
+When using paging the list will be wrapped in a linked list object with a NextLink (the next page in the data set) and a totals link giving the totalt number of dataset that are in the query. The list contains the data in the result.
+Example:
+```json
+{
+  "NextLink": "https://id.signere.no/api/history/1dd0f6f9-4221-4604-8516-a30f00aef4e5/filter?year=2017&month=0&day=0&skip=1",
+  "TotalLinks": 5,
+  "List": [
+    {
+      "Id": "2519011552909132317BrJ6VqOrcBYfwmgQ2eypM5XP7DEbCm8",
+      "Name": "Bruce Wayne",
+      "Status": "SUCCESS",
+      "ClientIp": "192.168.1.1",
+      "UserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36",
+      "IdentityProviderType": "NO_BANKID_WEB",
+      "Language": "NO",
+      "Externalid": "gtWEH8euBHeSWPTcjwB0Bg5o1mjsH106wmjTDMxoFnadzvNSsnSSY0zbJTpy",
+      "Timestamp": "2017-07-19T18:29:53.7550972Z",
+      "iFrame": false,
+      "SocialSecurityNumber": false
+    },
+    {
+      "Id": "2519011552909132317BrJ6VqOrcBYfwmgQ2eypM5XP7DEbCm8",
+      "Name": "Joker",
+      "Status": "ERROR",
+      "ClientIp": "192.168.1.1",
+      "UserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36",
+      "IdentityProviderType": "FI_TUPAS",
+      "Language": "NO",
+      "Externalid": "gtWEH8euBHeSWPTcjwB0Bg5o1mjsH106wmjTDMxoFnadzvNSsnSSY0zbJTpy",
+      "Errorcode": "TIMEOUT",
+      "Timestamp": "2017-07-19T18:29:53.7550972Z",
+      "iFrame": false,
+      "SocialSecurityNumber": false
+    }
+  ]
+}
+```
 
 ## Events
+The following Idfy API's support events: sign, merchantsign, e-seal, form. These events can come in 3 different ways:
+
+### Webooks 
+When creating the request a webhook url could be added and events will be sent to that url. The webhook will be on the following format:
+```json
+{
+  "Event": "PartialSigned",
+  "EventData": 
+  {
+     "DocumentId": "a510c76c-0574-42c8-95a0-8a48d1162faf",
+     "ExternalRef": "adasgafasdfasdf",
+     "SignerId": "80161bd3-36d9-4ad2-9b65-4141f4c43a15"
+  }
+  
+}
+```
+The event data is different for each event, se the [Event](https://events.idfy.io) API for more details about the different events.
+### .NET Event client
+This client uses Azure Servicebus and the Open Source message bus Rebus to subscribe to event messages. This comes in the form of a Nuget package that could be included in your solution. For more details go to the Event client [github repository](https://github.com/idfy-io/Idfy.Events.Client).
