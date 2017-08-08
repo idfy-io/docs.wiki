@@ -79,3 +79,9 @@ The REST API allows for fetching of events in bulk (100 at the time), when the e
 
 Use case: When integration Idfy services into environments that do not expose a webserver for Webhooks or want a guaranteed delivery of events
 See the [Event](https://events.idfy.io) API for more information. 
+
+## Error handling
+All errors should use the status code from the status code list. **Slettan fyll ut litt her**
+
+### Request IDs
+Each API request has an associated request identifier. You can find this value in the response headers, under Request-Id. You will also be able to use this to search in the logs in the Idfy dashboard. If you need to contact us about a specific request, providing the request identifier will ensure the fastest possible resolution.
