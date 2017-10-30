@@ -23,61 +23,39 @@ When using paging the list will be wrapped in a linked list object with a NextLi
 Example:
 ```json
 {
-  "NextLink": "https://id.signere.no/api/history/1dd0f6f9-4221-4604-8516-a30f00aef4e5/filter?year=2017&month=0&day=0&skip=1",
-  "TotalLinks": 5,
-  "List": [
+  nNextLink": "https://id.signere.no/api/history/1dd0f6f9-4221-4604-8516-a30f00aef4e5/filter?year=2017&month=0&day=0&skip=1",
+  "totalLinks": 5,
+  "list": [
     {
-      "Id": "2519011552909132317BrJ6VqOrcBYfwmgQ2eypM5XP7DEbCm8",
-      "Name": "Bruce Wayne",
-      "Status": "SUCCESS",
-      "ClientIp": "192.168.1.1",
-      "UserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36",
-      "IdentityProviderType": "NO_BANKID_WEB",
-      "Language": "NO",
-      "Externalid": "gtWEH8euBHeSWPTcjwB0Bg5o1mjsH106wmjTDMxoFnadzvNSsnSSY0zbJTpy",
-      "Timestamp": "2017-07-19T18:29:53.7550972Z",
-      "iFrame": false,
-      "SocialSecurityNumber": false
+      "id": "2519011552909132317BrJ6VqOrcBYfwmgQ2eypM5XP7DEbCm8",
+      "name": "Bruce Wayne",
+      "status": "SUCCESS",
+      "clientIp": "192.168.1.1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36",
+      "identityProviderType": "NO_BANKID_WEB",
+      "language": "NO",
+      "externalid": "gtWEH8euBHeSWPTcjwB0Bg5o1mjsH106wmjTDMxoFnadzvNSsnSSY0zbJTpy",
+      "timestamp": "2017-07-19T18:29:53.7550972Z",
+      "iframe": false,
+      "socialSecurityNumber": false
     },
     {
-      "Id": "2519011552909132317BrJ6VqOrcBYfwmgQ2eypM5XP7DEbCm8",
-      "Name": "Joker",
-      "Status": "ERROR",
-      "ClientIp": "192.168.1.1",
-      "UserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36",
-      "IdentityProviderType": "FI_TUPAS",
-      "Language": "NO",
-      "Externalid": "gtWEH8euBHeSWPTcjwB0Bg5o1mjsH106wmjTDMxoFnadzvNSsnSSY0zbJTpy",
-      "Errorcode": "TIMEOUT",
-      "Timestamp": "2017-07-19T18:29:53.7550972Z",
-      "iFrame": false,
-      "SocialSecurityNumber": false
+      "id": "2519011552909132317BrJ6VqOrcBYfwmgQ2eypM5XP7DEbCm8",
+      "name": "Joker",
+      "status": "ERROR",
+      "clientIp": "192.168.1.1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36",
+      "identityProviderType": "FI_TUPAS",
+      "language": "NO",
+      "externalid": "gtWEH8euBHeSWPTcjwB0Bg5o1mjsH106wmjTDMxoFnadzvNSsnSSY0zbJTpy",
+      "errorcode": "TIMEOUT",
+      "timestamp": "2017-07-19T18:29:53.7550972Z",
+      "iframe": false,
+      "socialSecurityNumber": false
     }
   ]
 }
 ```
-
-## Events
-The following Idfy API's support events: sign, merchantsign, e-seal, form. These events can come in 3 different ways:
-
-### Webooks 
-When creating the request a webhook url could be added and events will be sent to that url. The webhook expects a response with statuscode 200 or else a retry will be used. Idfy will retry the webhook once every 10 minutes the first 6 hours, and once every 30 minute the next 42 making it 48 hour window total.
-The webhook will be on the following format:
-```json
-{
-  "Event": "PartialSigned",
-  "EventData": 
-  {
-     "DocumentId": "a510c76c-0574-42c8-95a0-8a48d1162faf",
-     "ExternalRef": "adasgafasdfasdf",
-     "SignerId": "80161bd3-36d9-4ad2-9b65-4141f4c43a15"
-  }
-  
-}
-```
-**Write something on how to validate webhook requests**
-
-The event data is different for each event, se the [Event](https://events.idfy.io) API for more details about the different events.
 
 ### .NET Event client
 This client uses Azure Servicebus and the Open Source message bus Rebus to subscribe to event messages. This comes in the form of a Nuget package that could be included in your solution. For more details go to the Event client [github repository](https://github.com/idfy-io/Idfy.Events.Client).
@@ -91,7 +69,7 @@ See the [Event](https://events.idfy.io) API for more information.
 ## Error handling
 The Idfy API's uses standard HTTP codes to indicate the success or failure of an API request. In general, codes in the 2xx range indicate success, codes in the 4xx range indicate an error that failed given the information provided (e.g., a required parameter not included etc.), and codes in the 5xx range indicate an error with Idfy servers or hosting environment (these are rare). 
 
-**Slettan fyll ut litt her**
+** todo: fyll ut **
 
 ### Request IDs
 Each API request has an associated request identifier. You can find this value in the response headers, under Request-Id. You will also be able to use this to search in the logs in the Idfy dashboard. If you need to contact us about a specific request, providing the request identifier will ensure the fastest possible resolution.
