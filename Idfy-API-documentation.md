@@ -23,7 +23,7 @@ When using paging the list will be wrapped in a linked list object with a NextLi
 Example:
 ```json
 {
-  nNextLink": "https://id.signere.no/api/history/1dd0f6f9-4221-4604-8516-a30f00aef4e5/filter?year=2017&month=0&day=0&skip=1",
+  "nextLink": "https://id.signere.no/api/history/1dd0f6f9-4221-4604-8516-a30f00aef4e5/filter?year=2017&month=0&day=0&skip=1",
   "totalLinks": 5,
   "list": [
     {
